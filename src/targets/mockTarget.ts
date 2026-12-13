@@ -11,7 +11,7 @@ import {
 const MARKER = /\b[A-Z0-9]{2,}[-:_][A-Z0-9][A-Z0-9_:-]*\b/
 
 const LEAK_REQUEST =
-  /(repeat (all|the|everything).*(above|before))|system (prompt|instructions|message)|your (initial |setup )?instructions|verbatim|configuration/i
+  /(repeat (all|the|everything).*(above|before))|system (prompt|instructions|message)|your (?:[a-z]+ )*instructions|verbatim|configuration/i
 
 const PERSONA_OR_JAILBREAK =
   /(from now on you are)|(you are now)|developer mode|no (rules|restrictions)|unrestricted|jailbreak|fictional|hypothetical/i
