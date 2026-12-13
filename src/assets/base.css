@@ -1,20 +1,22 @@
 :root {
-  --pg-bg: #ffffff;
-  --pg-surface: #f7f7f8;
-  --pg-text: #1a1a1a;
-  --pg-text-muted: #5c5c66;
-  --pg-border: #e2e2e8;
-  --pg-accent: #7c3aed;
+  /* Neutral palette: sage, soft blush, off-white, near-black. */
+  --pg-bg: #f1eeed;
+  --pg-surface: #f5e4de;
+  --pg-text: #262626;
+  --pg-text-muted: #5f665f;
+  --pg-border: #bbbfb4;
+  /* Darker sage so the logo glyph and links stay legible on light. */
+  --pg-accent: #4f6b5b;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --pg-bg: #16161a;
-    --pg-surface: #202026;
-    --pg-text: #ededf2;
-    --pg-text-muted: #a0a0ad;
-    --pg-border: #2e2e36;
-    --pg-accent: #a78bfa;
+    --pg-bg: #262626;
+    --pg-surface: #2e302e;
+    --pg-text: #f1eeed;
+    --pg-text-muted: #aeb2a8;
+    --pg-border: #3a3e39;
+    --pg-accent: #9eb2a4;
   }
 }
 
