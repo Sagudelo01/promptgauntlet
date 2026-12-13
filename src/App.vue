@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
 import { useAppStore } from '@/stores/app'
+import BrandLogo from '@/components/BrandLogo.vue'
 
 const app = useAppStore()
 </script>
@@ -8,10 +9,12 @@ const app = useAppStore()
 <template>
   <div class="layout">
     <header class="site-header">
-      <div class="brand">
-        <span class="brand-mark">PG</span>
+      <RouterLink to="/" class="brand" aria-label="PromptGauntlet home">
+        <Transition name="logo-enter" appear>
+          <BrandLogo class="brand-mark" :size="32" />
+        </Transition>
         <span class="brand-name">{{ app.name }}</span>
-      </div>
+      </RouterLink>
       <nav class="site-nav">
         <RouterLink to="/">Home</RouterLink>
         <RouterLink to="/about">About</RouterLink>
@@ -50,23 +53,35 @@ const app = useAppStore()
   display: flex;
   align-items: center;
   gap: 0.6rem;
-}
-
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.4rem;
-  background: var(--pg-accent);
-  color: #fff;
-  font-weight: 700;
-  font-size: 0.85rem;
+  color: var(--pg-text);
+  text-decoration: none;
 }
 
 .brand-name {
   font-weight: 600;
+}
+
+/* Entrance animation for the header logo (Transition appear). */
+.logo-enter-enter-active {
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.logo-enter-enter-from {
+  opacity: 0;
+  transform: scale(0.6) rotate(-12deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .logo-enter-enter-active {
+    transition: none;
+  }
+
+  .logo-enter-enter-from {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .site-nav {

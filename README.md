@@ -1,4 +1,8 @@
-# PromptGauntlet
+<p align="center">
+  <img src="docs/assets/logo.png" alt="PromptGauntlet logo" width="96" height="96" />
+</p>
+
+<h1 align="center">PromptGauntlet</h1>
 
 A local-first red-team lab for testing your own LLM applications.
 
