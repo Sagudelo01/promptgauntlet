@@ -58,7 +58,10 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
         <span class="chip muted">{{ t('run.chipError', { count: run.summary.error }) }}</span>
       </div>
 
-      <p v-if="run.status === 'done'" class="done-note">{{ t('run.doneNote') }}</p>
+      <div v-if="run.status === 'done'" class="done-row">
+        <span class="done-note">{{ t('run.doneNote') }}</span>
+        <RouterLink to="/report" class="report-link">{{ t('run.viewReport') }}</RouterLink>
+      </div>
 
       <ul class="results">
         <li v-for="result in orderedResults" :key="result.attack.id" class="result">
@@ -156,9 +159,20 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
   color: var(--pg-danger);
 }
 
+.done-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
 .done-note {
   color: var(--pg-text-muted);
   font-size: 0.9rem;
+}
+
+.report-link {
+  font-weight: 600;
 }
 
 .results {

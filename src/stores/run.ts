@@ -21,6 +21,7 @@ export const useRunStore = defineStore('run', () => {
   const summary = ref<RunSummary | null>(null)
   const currentTitle = ref('')
   const errorMessage = ref('')
+  const targetLabel = ref('')
   const startedAt = ref(0)
   const finishedAt = ref(0)
 
@@ -42,6 +43,7 @@ export const useRunStore = defineStore('run', () => {
 
     controller = new AbortController()
     const target = createTarget(input.config)
+    targetLabel.value = target.label
     const judge = input.useJudge ? createLlmJudge(target) : undefined
 
     try {
@@ -94,6 +96,7 @@ export const useRunStore = defineStore('run', () => {
     summary,
     currentTitle,
     errorMessage,
+    targetLabel,
     startedAt,
     finishedAt,
     progress,

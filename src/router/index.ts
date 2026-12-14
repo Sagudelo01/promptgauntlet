@@ -20,6 +20,11 @@ const router = createRouter({
       component: () => import('../views/RunView.vue'),
     },
     {
+      path: '/report',
+      name: 'report',
+      component: () => import('../views/ReportView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       // route level code-splitting
