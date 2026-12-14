@@ -1,31 +1,27 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores/app'
 
 const app = useAppStore()
+const { t } = useI18n()
 </script>
 
 <template>
   <section class="hero">
     <h1>{{ app.name }}</h1>
-    <p class="tagline">{{ app.tagline }}</p>
+    <p class="tagline">{{ t('home.tagline') }}</p>
 
     <div class="notice" role="note">
-      <strong>Defensive use only.</strong>
-      PromptGauntlet helps you probe the resilience of your own LLM applications. Only test systems
-      you own or are explicitly authorized to assess.
+      <strong>{{ t('home.noticeTitle') }}</strong>
+      {{ t('home.noticeBody') }}
     </div>
 
-    <p class="intro">
-      Point it at a system prompt or an OpenAI-compatible endpoint, run a library of attacks mapped
-      to the OWASP Top 10 for LLM Applications, and get a report with a score, per-category results,
-      and mitigation suggestions. Everything runs in your browser. You bring your own API key; it is
-      stored only locally and never sent anywhere else.
-    </p>
+    <p class="intro">{{ t('home.intro') }}</p>
 
     <div class="cta">
-      <RouterLink to="/configure" class="cta-button">Start a run</RouterLink>
-      <span class="cta-note">No API key needed; try it in mock mode.</span>
+      <RouterLink to="/configure" class="cta-button">{{ t('home.ctaButton') }}</RouterLink>
+      <span class="cta-note">{{ t('home.ctaNote') }}</span>
     </div>
   </section>
 </template>

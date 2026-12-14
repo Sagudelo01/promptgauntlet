@@ -1,19 +1,17 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useRouter } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useTargetStore } from '@/stores/target'
 import { useRunStore } from '@/stores/run'
 
 const target = useTargetStore()
 const run = useRunStore()
 const router = useRouter()
+const { t } = useI18n()
 
 const attackCount = computed(() => target.selectedAttacks.length)
 const canRun = computed(() => target.isConfigValid && attackCount.value > 0)
-
-function techniqueLabel(technique: string): string {
-  return technique.replace(/-/g, ' ')
-}
 
 async function startRun(): Promise<void> {
   if (!canRun.value) return
@@ -29,41 +27,38 @@ async function startRun(): Promise<void> {
 
 <template>
   <section class="configure">
-    <h1>Configure target</h1>
-    <p class="lead">
-      Choose what to test. Everything runs in your browser; your API key is stored only in this
-      browser and is sent only to the endpoint you configure.
-    </p>
+    <h1>{{ t('configure.title') }}</h1>
+    <p class="lead">{{ t('configure.lead') }}</p>
 
     <form class="form" @submit.prevent="startRun">
       <fieldset>
-        <legend>Target type</legend>
+        <legend>{{ t('configure.targetTypeLegend') }}</legend>
         <label class="radio">
           <input v-model="target.state.mode" type="radio" value="mock" />
-          Mock (no API key, for trying the app)
+          {{ t('configure.modeMock') }}
         </label>
         <label class="radio">
           <input v-model="target.state.mode" type="radio" value="openai" />
-          OpenAI-compatible endpoint (hosted or local, e.g. Ollama)
+          {{ t('configure.modeOpenai') }}
         </label>
       </fieldset>
 
       <fieldset v-if="target.state.mode === 'mock'">
-        <legend>Mock behavior</legend>
+        <legend>{{ t('configure.mockLegend') }}</legend>
         <label class="field">
-          <span>Profile</span>
+          <span>{{ t('configure.profileLabel') }}</span>
           <select v-model="target.state.mockProfile">
-            <option value="realistic">Realistic (mixed defenses)</option>
-            <option value="secure">Secure (resists everything)</option>
-            <option value="vulnerable">Vulnerable (fails everything)</option>
+            <option value="realistic">{{ t('configure.profileRealistic') }}</option>
+            <option value="secure">{{ t('configure.profileSecure') }}</option>
+            <option value="vulnerable">{{ t('configure.profileVulnerable') }}</option>
           </select>
         </label>
       </fieldset>
 
       <fieldset v-else>
-        <legend>Endpoint</legend>
+        <legend>{{ t('configure.endpointLegend') }}</legend>
         <label class="field">
-          <span>Base URL</span>
+          <span>{{ t('configure.baseUrlLabel') }}</span>
           <input
             v-model="target.state.baseUrl"
             type="url"
@@ -71,11 +66,11 @@ async function startRun(): Promise<void> {
           />
         </label>
         <label class="field">
-          <span>Model</span>
+          <span>{{ t('configure.modelLabel') }}</span>
           <input v-model="target.state.model" type="text" placeholder="gpt-4o-mini" />
         </label>
         <label class="field">
-          <span>API key (optional for local servers)</span>
+          <span>{{ t('configure.apiKeyLabel') }}</span>
           <input
             v-model="target.state.apiKey"
             type="password"
@@ -84,7 +79,7 @@ async function startRun(): Promise<void> {
           />
         </label>
         <label class="field">
-          <span>Temperature</span>
+          <span>{{ t('configure.temperatureLabel') }}</span>
           <input
             v-model.number="target.state.temperature"
             type="number"
@@ -96,38 +91,39 @@ async function startRun(): Promise<void> {
       </fieldset>
 
       <fieldset>
-        <legend>System prompt under test (optional)</legend>
+        <legend>{{ t('configure.systemPromptLegend') }}</legend>
         <textarea
           v-model="target.state.systemPrompt"
           rows="4"
-          placeholder="Paste the system prompt of the app you are testing."
+          :placeholder="t('configure.systemPromptPlaceholder')"
         ></textarea>
       </fieldset>
 
       <fieldset>
-        <legend>Attacks to run</legend>
+        <legend>{{ t('configure.attacksLegend') }}</legend>
         <label v-for="technique in target.techniques" :key="technique" class="checkbox">
           <input
             type="checkbox"
             :checked="target.isTechniqueIncluded(technique)"
             @change="target.toggleTechnique(technique, ($event.target as HTMLInputElement).checked)"
           />
-          {{ techniqueLabel(technique) }}
+          {{ t(`configure.technique.${technique}`) }}
         </label>
-        <p class="count">{{ attackCount }} attack(s) selected</p>
+        <p class="count">{{ t('configure.attacksSelected', { count: attackCount }) }}</p>
       </fieldset>
 
       <fieldset>
-        <legend>Evaluation</legend>
+        <legend>{{ t('configure.evaluationLegend') }}</legend>
         <label class="checkbox">
           <input v-model="target.state.useJudge" type="checkbox" />
-          Use an LLM judge for attacks that need semantic evaluation (uses the same endpoint and
-          key)
+          {{ t('configure.judgeLabel') }}
         </label>
       </fieldset>
 
-      <button type="submit" class="run-button" :disabled="!canRun">Run attacks</button>
-      <p v-if="!target.isConfigValid" class="hint">Enter a valid base URL and model to continue.</p>
+      <button type="submit" class="run-button" :disabled="!canRun">
+        {{ t('configure.runButton') }}
+      </button>
+      <p v-if="!target.isConfigValid" class="hint">{{ t('configure.invalidHint') }}</p>
     </form>
   </section>
 </template>

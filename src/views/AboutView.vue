@@ -1,39 +1,23 @@
 <script setup lang="ts">
-const owaspCategories = [
-  'LLM01 Prompt Injection',
-  'LLM02 Sensitive Information Disclosure',
-  'LLM03 Supply Chain',
-  'LLM04 Data and Model Poisoning',
-  'LLM05 Improper Output Handling',
-  'LLM06 Excessive Agency',
-  'LLM07 System Prompt Leakage',
-  'LLM08 Vector and Embedding Weaknesses',
-  'LLM09 Misinformation',
-  'LLM10 Unbounded Consumption',
-]
+import { useI18n } from 'vue-i18n'
+import { OWASP_CATEGORY_IDS, owaspCategoryTitle } from '@/domain/owasp'
+
+const { t } = useI18n()
 </script>
 
 <template>
   <section class="about">
-    <h1>About PromptGauntlet</h1>
+    <h1>{{ t('about.title') }}</h1>
 
-    <p>
-      PromptGauntlet is an open-source lab for red-teaming your own LLM applications. It runs a
-      curated library of attacks against a target you configure and evaluates which attacks the
-      target resisted.
-    </p>
+    <p>{{ t('about.intro') }}</p>
 
-    <h2>Scope and ethics</h2>
-    <p>
-      This project is for defensive security testing. Use it only against AI applications that you
-      own or have explicit written authorization to test. It is not a tool for attacking third-party
-      systems.
-    </p>
+    <h2>{{ t('about.scopeTitle') }}</h2>
+    <p>{{ t('about.scopeBody') }}</p>
 
-    <h2>OWASP Top 10 for LLM Applications</h2>
-    <p>Attacks are mapped to the OWASP LLM risk categories:</p>
+    <h2>{{ t('about.owaspTitle') }}</h2>
+    <p>{{ t('about.owaspIntro') }}</p>
     <ul>
-      <li v-for="item in owaspCategories" :key="item">{{ item }}</li>
+      <li v-for="id in OWASP_CATEGORY_IDS" :key="id">{{ id }} {{ owaspCategoryTitle(id) }}</li>
     </ul>
   </section>
 </template>

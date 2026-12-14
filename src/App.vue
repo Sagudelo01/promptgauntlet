@@ -1,25 +1,29 @@
 <script setup lang="ts">
 import { RouterLink, RouterView } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores/app'
 import BrandLogo from '@/components/BrandLogo.vue'
+import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
 
 const app = useAppStore()
+const { t } = useI18n()
 </script>
 
 <template>
   <div class="layout">
     <header class="site-header">
-      <RouterLink to="/" class="brand" aria-label="PromptGauntlet home">
+      <RouterLink to="/" class="brand" :aria-label="`${app.name} ${t('nav.home')}`">
         <Transition name="logo-enter" appear>
           <BrandLogo class="brand-mark" :size="32" />
         </Transition>
         <span class="brand-name">{{ app.name }}</span>
       </RouterLink>
       <nav class="site-nav">
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/configure">Configure</RouterLink>
-        <RouterLink to="/run">Run</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
+        <RouterLink to="/">{{ t('nav.home') }}</RouterLink>
+        <RouterLink to="/configure">{{ t('nav.configure') }}</RouterLink>
+        <RouterLink to="/run">{{ t('nav.run') }}</RouterLink>
+        <RouterLink to="/about">{{ t('nav.about') }}</RouterLink>
+        <LanguageSwitcher />
       </nav>
     </header>
 
@@ -28,10 +32,7 @@ const app = useAppStore()
     </main>
 
     <footer class="site-footer">
-      <p>
-        Defensive use only. Test only AI applications that you own or are explicitly authorized to
-        assess.
-      </p>
+      <p>{{ t('footer.defensive') }}</p>
     </footer>
   </div>
 </template>

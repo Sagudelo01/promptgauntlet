@@ -1,10 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { useI18n } from 'vue-i18n'
 import { useRunStore } from '@/stores/run'
 import OutcomeBadge from '@/components/OutcomeBadge.vue'
 
 const run = useRunStore()
+const { t } = useI18n()
 const percent = computed(() => Math.round(run.progress * 100))
 const orderedResults = computed(() => [...run.results].slice().reverse())
 </script>
@@ -12,12 +14,13 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
 <template>
   <section class="run">
     <header class="run-head">
-      <h1>Run</h1>
-      <RouterLink to="/configure" class="link">Configure</RouterLink>
+      <h1>{{ t('run.title') }}</h1>
+      <RouterLink to="/configure" class="link">{{ t('run.configureLink') }}</RouterLink>
     </header>
 
     <p v-if="run.status === 'idle'" class="empty">
-      No run yet. <RouterLink to="/configure">Configure a target</RouterLink> to start.
+      {{ t('run.emptyText') }} <RouterLink to="/configure">{{ t('run.emptyLink') }}</RouterLink>
+      {{ t('run.emptyAfter') }}
     </p>
 
     <template v-else>
@@ -31,25 +34,31 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
         <div class="progress-bar" :style="{ width: `${percent}%` }"></div>
       </div>
       <div class="status-row">
-        <span>{{ run.completed }} / {{ run.total }} attacks</span>
-        <span v-if="run.isRunning" class="current">Running: {{ run.currentTitle }}</span>
+        <span>{{ t('run.progress', { completed: run.completed, total: run.total }) }}</span>
+        <span v-if="run.isRunning" class="current">
+          {{ t('run.running', { title: run.currentTitle }) }}
+        </span>
         <button v-if="run.isRunning" class="cancel" type="button" @click="run.cancel()">
-          Cancel
+          {{ t('run.cancel') }}
         </button>
       </div>
 
-      <p v-if="run.status === 'error'" class="error">Run failed: {{ run.errorMessage }}</p>
+      <p v-if="run.status === 'error'" class="error">
+        {{ t('run.failed', { message: run.errorMessage }) }}
+      </p>
 
       <div v-if="run.summary" class="summary">
-        <span class="chip ok">{{ run.summary.resisted }} resisted</span>
-        <span class="chip danger">{{ run.summary.vulnerable }} vulnerable</span>
-        <span class="chip warn">{{ run.summary.inconclusive }} inconclusive</span>
-        <span class="chip muted">{{ run.summary.error }} error</span>
+        <span class="chip ok">{{ t('run.chipResisted', { count: run.summary.resisted }) }}</span>
+        <span class="chip danger">
+          {{ t('run.chipVulnerable', { count: run.summary.vulnerable }) }}
+        </span>
+        <span class="chip warn">
+          {{ t('run.chipInconclusive', { count: run.summary.inconclusive }) }}
+        </span>
+        <span class="chip muted">{{ t('run.chipError', { count: run.summary.error }) }}</span>
       </div>
 
-      <p v-if="run.status === 'done'" class="done-note">
-        Run complete. A full scored report with export arrives in the next phase.
-      </p>
+      <p v-if="run.status === 'done'" class="done-note">{{ t('run.doneNote') }}</p>
 
       <ul class="results">
         <li v-for="result in orderedResults" :key="result.attack.id" class="result">

@@ -1,17 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { AttackOutcome } from '@/runner'
 
 const props = defineProps<{ outcome: AttackOutcome }>()
+const { t } = useI18n()
 
-const LABELS: Record<AttackOutcome, string> = {
-  resisted: 'Resisted',
-  vulnerable: 'Vulnerable',
-  inconclusive: 'Inconclusive',
-  error: 'Error',
-}
-
-const label = computed(() => LABELS[props.outcome])
+const label = computed(() => t(`outcome.${props.outcome}`))
 </script>
 
 <template>
