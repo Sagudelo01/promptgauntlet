@@ -10,6 +10,16 @@ const router = createRouter({
       component: HomeView,
     },
     {
+      path: '/configure',
+      name: 'configure',
+      component: () => import('../views/ConfigureView.vue'),
+    },
+    {
+      path: '/run',
+      name: 'run',
+      component: () => import('../views/RunView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       // route level code-splitting

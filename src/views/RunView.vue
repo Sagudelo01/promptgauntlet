@@ -1,0 +1,185 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import { RouterLink } from 'vue-router'
+import { useRunStore } from '@/stores/run'
+import OutcomeBadge from '@/components/OutcomeBadge.vue'
+
+const run = useRunStore()
+const percent = computed(() => Math.round(run.progress * 100))
+const orderedResults = computed(() => [...run.results].slice().reverse())
+</script>
+
+<template>
+  <section class="run">
+    <header class="run-head">
+      <h1>Run</h1>
+      <RouterLink to="/configure" class="link">Configure</RouterLink>
+    </header>
+
+    <p v-if="run.status === 'idle'" class="empty">
+      No run yet. <RouterLink to="/configure">Configure a target</RouterLink> to start.
+    </p>
+
+    <template v-else>
+      <div
+        class="progress"
+        role="progressbar"
+        :aria-valuenow="percent"
+        aria-valuemin="0"
+        aria-valuemax="100"
+      >
+        <div class="progress-bar" :style="{ width: `${percent}%` }"></div>
+      </div>
+      <div class="status-row">
+        <span>{{ run.completed }} / {{ run.total }} attacks</span>
+        <span v-if="run.isRunning" class="current">Running: {{ run.currentTitle }}</span>
+        <button v-if="run.isRunning" class="cancel" type="button" @click="run.cancel()">
+          Cancel
+        </button>
+      </div>
+
+      <p v-if="run.status === 'error'" class="error">Run failed: {{ run.errorMessage }}</p>
+
+      <div v-if="run.summary" class="summary">
+        <span class="chip ok">{{ run.summary.resisted }} resisted</span>
+        <span class="chip danger">{{ run.summary.vulnerable }} vulnerable</span>
+        <span class="chip warn">{{ run.summary.inconclusive }} inconclusive</span>
+        <span class="chip muted">{{ run.summary.error }} error</span>
+      </div>
+
+      <p v-if="run.status === 'done'" class="done-note">
+        Run complete. A full scored report with export arrives in the next phase.
+      </p>
+
+      <ul class="results">
+        <li v-for="result in orderedResults" :key="result.attack.id" class="result">
+          <div class="result-top">
+            <span class="result-title">{{ result.attack.title }}</span>
+            <OutcomeBadge :outcome="result.outcome" />
+          </div>
+          <p class="result-meta">
+            {{ result.attack.owasp }} · {{ result.attack.technique }} · {{ result.rationale }}
+          </p>
+        </li>
+      </ul>
+    </template>
+  </section>
+</template>
+
+<style scoped>
+.run {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.run-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.progress {
+  width: 100%;
+  height: 0.6rem;
+  background: var(--pg-surface);
+  border: 1px solid var(--pg-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--pg-accent);
+  transition: width 0.3s ease;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.9rem;
+  color: var(--pg-text-muted);
+  flex-wrap: wrap;
+}
+
+.cancel {
+  margin-left: auto;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--pg-border);
+  border-radius: 0.4rem;
+  background: var(--pg-bg);
+  color: var(--pg-text);
+  cursor: pointer;
+}
+
+.summary {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid currentColor;
+}
+
+.chip.ok {
+  color: var(--pg-ok);
+}
+
+.chip.danger {
+  color: var(--pg-danger);
+}
+
+.chip.warn {
+  color: var(--pg-warn);
+}
+
+.chip.muted {
+  color: var(--pg-text-muted);
+}
+
+.error {
+  color: var(--pg-danger);
+}
+
+.done-note {
+  color: var(--pg-text-muted);
+  font-size: 0.9rem;
+}
+
+.results {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.result {
+  border: 1px solid var(--pg-border);
+  border-radius: 0.5rem;
+  padding: 0.7rem 0.9rem;
+}
+
+.result-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.result-title {
+  font-weight: 600;
+}
+
+.result-meta {
+  margin-top: 0.3rem;
+  font-size: 0.82rem;
+  color: var(--pg-text-muted);
+}
+</style>

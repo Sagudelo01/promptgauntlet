@@ -7,6 +7,10 @@
   --pg-border: #bbbfb4;
   /* Darker sage so the logo glyph and links stay legible on light. */
   --pg-accent: #4f6b5b;
+  /* Semantic status colors. */
+  --pg-ok: #4f6b5b;
+  --pg-danger: #b1483e;
+  --pg-warn: #8a6d3b;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +21,9 @@
     --pg-text-muted: #aeb2a8;
     --pg-border: #3a3e39;
     --pg-accent: #9eb2a4;
+    --pg-ok: #9eb2a4;
+    --pg-danger: #d98a80;
+    --pg-warn: #d8b36a;
   }
 }
 

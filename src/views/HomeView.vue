@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { RouterLink } from 'vue-router'
 import { useAppStore } from '@/stores/app'
 
 const app = useAppStore()
@@ -22,7 +23,10 @@ const app = useAppStore()
       stored only locally and never sent anywhere else.
     </p>
 
-    <p class="status">Phase 1: project scaffold. Features arrive in later phases.</p>
+    <div class="cta">
+      <RouterLink to="/configure" class="cta-button">Start a run</RouterLink>
+      <span class="cta-note">No API key needed; try it in mock mode.</span>
+    </div>
   </section>
 </template>
 
@@ -56,7 +60,24 @@ h1 {
   line-height: 1.6;
 }
 
-.status {
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.cta-button {
+  display: inline-block;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  background: var(--pg-accent);
+  color: var(--pg-bg);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.cta-note {
   color: var(--pg-text-muted);
   font-size: 0.9rem;
 }

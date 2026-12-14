@@ -17,6 +17,8 @@ const app = useAppStore()
       </RouterLink>
       <nav class="site-nav">
         <RouterLink to="/">Home</RouterLink>
+        <RouterLink to="/configure">Configure</RouterLink>
+        <RouterLink to="/run">Run</RouterLink>
         <RouterLink to="/about">About</RouterLink>
       </nav>
     </header>
