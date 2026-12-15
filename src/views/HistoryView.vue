@@ -18,7 +18,7 @@ function scoreLabel(score: number, grade: string, decided: number): string {
 </script>
 
 <template>
-  <section class="history">
+  <section class="history stagger">
     <header class="history-head">
       <h1>{{ t('history.title') }}</h1>
       <button v-if="history.list.length > 0" type="button" class="clear" @click="history.clear()">

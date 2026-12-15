@@ -6,7 +6,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section class="about">
+  <section class="about stagger">
     <h1>{{ t('about.title') }}</h1>
 
     <p>{{ t('about.intro') }}</p>

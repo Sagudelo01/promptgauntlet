@@ -8,7 +8,7 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <section class="hero">
+  <section class="hero stagger">
     <h1>{{ app.name }}</h1>
     <p class="tagline">{{ t('home.tagline') }}</p>
 
@@ -71,6 +71,14 @@ h1 {
   color: var(--pg-bg);
   font-weight: 600;
   text-decoration: none;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--pg-accent) 35%, transparent);
 }
 
 .cta-note {

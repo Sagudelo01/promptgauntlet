@@ -22,6 +22,18 @@ const label = computed(() => t(`outcome.${props.outcome}`))
   font-weight: 600;
   border: 1px solid currentColor;
   white-space: nowrap;
+  animation: badge-pop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .badge-resisted {

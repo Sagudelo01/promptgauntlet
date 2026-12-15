@@ -12,7 +12,7 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
 </script>
 
 <template>
-  <section class="run">
+  <section class="run stagger">
     <header class="run-head">
       <h1>{{ t('run.title') }}</h1>
       <RouterLink to="/configure" class="link">{{ t('run.configureLink') }}</RouterLink>
@@ -31,11 +31,16 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
         aria-valuemin="0"
         aria-valuemax="100"
       >
-        <div class="progress-bar" :style="{ width: `${percent}%` }"></div>
+        <div
+          class="progress-bar"
+          :class="{ striped: run.isRunning }"
+          :style="{ width: `${percent}%` }"
+        ></div>
       </div>
       <div class="status-row">
         <span>{{ t('run.progress', { completed: run.completed, total: run.total }) }}</span>
         <span v-if="run.isRunning" class="current">
+          <span class="live-dot"></span>
           {{ t('run.running', { title: run.currentTitle }) }}
         </span>
         <button v-if="run.isRunning" class="cancel" type="button" @click="run.cancel()">
@@ -106,6 +111,27 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
   transition: width 0.3s ease;
 }
 
+/* Moving stripes while a run is in progress. */
+.progress-bar.striped {
+  background-image: linear-gradient(
+    110deg,
+    color-mix(in srgb, var(--pg-accent) 100%, transparent) 0%,
+    color-mix(in srgb, var(--pg-accent) 70%, var(--pg-bg)) 50%,
+    color-mix(in srgb, var(--pg-accent) 100%, transparent) 100%
+  );
+  background-size: 200% 100%;
+  animation: progress-shimmer 1.3s linear infinite;
+}
+
+@keyframes progress-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
 .status-row {
   display: flex;
   align-items: center;
@@ -113,6 +139,33 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
   font-size: 0.9rem;
   color: var(--pg-text-muted);
   flex-wrap: wrap;
+}
+
+.current {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.live-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--pg-danger);
+  box-shadow: 0 0 0 0 color-mix(in srgb, var(--pg-danger) 60%, transparent);
+  animation: live-pulse 1.4s ease-out infinite;
+}
+
+@keyframes live-pulse {
+  0% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--pg-danger) 55%, transparent);
+  }
+  70% {
+    box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--pg-danger) 0%, transparent);
+  }
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--pg-danger) 0%, transparent);
+  }
 }
 
 .cancel {
@@ -187,6 +240,17 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
   border: 1px solid var(--pg-border);
   border-radius: 0.5rem;
   padding: 0.7rem 0.9rem;
+  background: color-mix(in srgb, var(--pg-surface) 35%, transparent);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.result:hover {
+  transform: translateY(-2px);
+  border-color: var(--pg-accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--pg-accent) 18%, transparent);
 }
 
 .result-top {

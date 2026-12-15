@@ -26,7 +26,7 @@ async function startRun(): Promise<void> {
 </script>
 
 <template>
-  <section class="configure">
+  <section class="configure stagger">
     <h1>{{ t('configure.title') }}</h1>
     <p class="lead">{{ t('configure.lead') }}</p>
 
@@ -207,6 +207,17 @@ textarea {
   color: var(--pg-bg);
   font-weight: 600;
   cursor: pointer;
+}
+
+.run-button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.run-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--pg-accent) 35%, transparent);
 }
 
 .run-button:disabled {

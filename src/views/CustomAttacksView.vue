@@ -48,7 +48,7 @@ function onSubmit(): void {
 </script>
 
 <template>
-  <section class="custom">
+  <section class="custom stagger">
     <h1>{{ t('custom.title') }}</h1>
     <p class="lead">{{ t('custom.lead') }}</p>
 
@@ -229,6 +229,27 @@ textarea {
   border: 1px solid var(--pg-border);
   border-radius: 0.5rem;
   padding: 0.6rem 0.9rem;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.attack:hover {
+  transform: translateY(-2px);
+  border-color: var(--pg-accent);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--pg-accent) 16%, transparent);
+}
+
+.add-button {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.add-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--pg-accent) 32%, transparent);
 }
 
 .attack-main {

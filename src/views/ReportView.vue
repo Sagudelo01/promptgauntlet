@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { useRunStore } from '@/stores/run'
@@ -11,6 +11,10 @@ const run = useRunStore()
 const { t } = useI18n()
 
 const hasRun = computed(() => run.results.length > 0)
+const filled = ref(false)
+onMounted(() => {
+  filled.value = true
+})
 
 const report = computed(() =>
   buildReport(run.results, { targetLabel: run.targetLabel || 'Target' }),
@@ -20,13 +24,25 @@ function categoryScore(score: number | null): string {
   return score === null ? t('report.naLabel') : `${score}%`
 }
 
+function barWidth(score: number | null): string {
+  if (!filled.value || score === null) return '0%'
+  return `${score}%`
+}
+
+function barTone(score: number | null): string {
+  if (score === null) return 'muted'
+  if (score >= 80) return 'ok'
+  if (score >= 60) return 'warn'
+  return 'danger'
+}
+
 function onExport(format: ExportFormat): void {
   downloadReport(report.value, format)
 }
 </script>
 
 <template>
-  <section class="report">
+  <section class="report stagger">
     <header class="report-head">
       <h1>{{ t('report.title') }}</h1>
       <RouterLink to="/run" class="link">{{ t('report.backToRun') }}</RouterLink>
@@ -75,7 +91,16 @@ function onExport(format: ExportFormat): void {
           <tbody>
             <tr v-for="category in report.categories" :key="category.id">
               <td>{{ category.id }} {{ category.title }}</td>
-              <td>{{ categoryScore(category.score) }}</td>
+              <td class="score-cell">
+                <div class="bar-track">
+                  <div
+                    class="bar-fill"
+                    :class="`bar-${barTone(category.score)}`"
+                    :style="{ width: barWidth(category.score) }"
+                  ></div>
+                </div>
+                <span class="score-text">{{ categoryScore(category.score) }}</span>
+              </td>
               <td>{{ category.resisted }}</td>
               <td>{{ category.vulnerable }}</td>
               <td>{{ category.inconclusive }}</td>
@@ -195,6 +220,53 @@ th {
   background: var(--pg-surface);
 }
 
+.score-cell {
+  min-width: 140px;
+}
+
+.bar-track {
+  width: 100%;
+  height: 0.45rem;
+  background: var(--pg-surface);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.2rem;
+}
+
+.bar-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bar-ok {
+  background: var(--pg-ok);
+}
+
+.bar-warn {
+  background: var(--pg-warn);
+}
+
+.bar-danger {
+  background: var(--pg-danger);
+}
+
+.bar-muted {
+  background: var(--pg-border);
+}
+
+.score-text {
+  font-size: 0.8rem;
+  color: var(--pg-text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar-fill {
+    transition: none;
+  }
+}
+
 .mitigations {
   list-style: none;
   padding: 0;
@@ -208,6 +280,14 @@ th {
   border-left: 3px solid var(--pg-danger);
   border-radius: 0.5rem;
   padding: 0.7rem 0.9rem;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mitigation:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--pg-danger) 16%, transparent);
 }
 
 .mitigation-top {
@@ -241,9 +321,15 @@ th {
   color: var(--pg-text);
   font: inherit;
   cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .exports button:hover {
   border-color: var(--pg-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--pg-accent) 18%, transparent);
 }
 </style>
