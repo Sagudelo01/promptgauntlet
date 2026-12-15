@@ -20,9 +20,9 @@ const visible = useDocumentVisible()
   overflow: hidden;
   pointer-events: none;
   animation: bg-fade-in 1.2s ease both;
-  /* Fade the effect toward the center so content stays calm and legible. */
-  -webkit-mask-image: radial-gradient(130% 110% at 50% 0%, #000 42%, transparent 100%);
-  mask-image: radial-gradient(130% 110% at 50% 0%, #000 42%, transparent 100%);
+  /* Soft fade only toward the far edges, leaving room for the glow to travel. */
+  -webkit-mask-image: radial-gradient(150% 130% at 50% 35%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(150% 130% at 50% 35%, #000 62%, transparent 100%);
 }
 
 @keyframes bg-fade-in {
@@ -60,9 +60,10 @@ const visible = useDocumentVisible()
 
 .glow-a {
   top: -16vw;
-  left: -10vw;
+  left: -6vw;
   background: var(--pg-accent);
-  animation: glow-a 46s ease-in-out infinite;
+  opacity: 0.2;
+  animation: glow-a 24s ease-in-out infinite;
 }
 
 .glow-b {
@@ -70,7 +71,7 @@ const visible = useDocumentVisible()
   right: -12vw;
   background: var(--pg-surface);
   opacity: 0.2;
-  animation: glow-b 54s ease-in-out infinite;
+  animation: glow-b 30s ease-in-out infinite;
 }
 
 .paused .grid,
@@ -87,23 +88,24 @@ const visible = useDocumentVisible()
   }
 }
 
+/* The accent glow drifts clearly down and back up, kept gentle. */
 @keyframes glow-a {
   0%,
   100% {
-    transform: translate(0, 0) scale(1);
+    transform: translate(0, -5vh) scale(1);
   }
   50% {
-    transform: translate(4vw, 3vw) scale(1.08);
+    transform: translate(3vw, 24vh) scale(1.12);
   }
 }
 
 @keyframes glow-b {
   0%,
   100% {
-    transform: translate(0, 0) scale(1.04);
+    transform: translate(0, 4vh) scale(1.04);
   }
   50% {
-    transform: translate(-3.5vw, -2vw) scale(0.97);
+    transform: translate(-3vw, -16vh) scale(0.96);
   }
 }
 
