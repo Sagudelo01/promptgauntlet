@@ -19,6 +19,19 @@ const visible = useDocumentVisible()
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
+  animation: bg-fade-in 1.2s ease both;
+  /* Fade the effect toward the center so content stays calm and legible. */
+  -webkit-mask-image: radial-gradient(130% 110% at 50% 0%, #000 42%, transparent 100%);
+  mask-image: radial-gradient(130% 110% at 50% 0%, #000 42%, transparent 100%);
+}
+
+@keyframes bg-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 /* Subtle moving dot grid, tinted with the theme accent. */
@@ -27,37 +40,37 @@ const visible = useDocumentVisible()
   inset: -40px;
   background-image: radial-gradient(
     circle,
-    color-mix(in srgb, var(--pg-accent) 22%, transparent) 1px,
-    transparent 1.6px
+    color-mix(in srgb, var(--pg-accent) 18%, transparent) 1px,
+    transparent 1.7px
   );
-  background-size: 34px 34px;
-  opacity: 0.5;
-  animation: grid-drift 42s linear infinite;
+  background-size: 38px 38px;
+  opacity: 0.38;
+  animation: grid-drift 55s linear infinite;
 }
 
 /* Soft drifting color glows. */
 .glow {
   position: absolute;
-  width: 46vw;
-  height: 46vw;
+  width: 52vw;
+  height: 52vw;
   border-radius: 50%;
-  filter: blur(80px);
-  opacity: 0.16;
+  filter: blur(100px);
+  opacity: 0.14;
 }
 
 .glow-a {
-  top: -14vw;
-  left: -8vw;
+  top: -16vw;
+  left: -10vw;
   background: var(--pg-accent);
-  animation: glow-a 34s ease-in-out infinite;
+  animation: glow-a 46s ease-in-out infinite;
 }
 
 .glow-b {
-  bottom: -16vw;
-  right: -10vw;
+  bottom: -18vw;
+  right: -12vw;
   background: var(--pg-surface);
-  opacity: 0.22;
-  animation: glow-b 40s ease-in-out infinite;
+  opacity: 0.2;
+  animation: glow-b 54s ease-in-out infinite;
 }
 
 .paused .grid,
@@ -80,17 +93,17 @@ const visible = useDocumentVisible()
     transform: translate(0, 0) scale(1);
   }
   50% {
-    transform: translate(6vw, 4vw) scale(1.12);
+    transform: translate(4vw, 3vw) scale(1.08);
   }
 }
 
 @keyframes glow-b {
   0%,
   100% {
-    transform: translate(0, 0) scale(1.05);
+    transform: translate(0, 0) scale(1.04);
   }
   50% {
-    transform: translate(-5vw, -3vw) scale(0.95);
+    transform: translate(-3.5vw, -2vw) scale(0.97);
   }
 }
 

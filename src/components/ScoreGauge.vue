@@ -73,6 +73,18 @@ onMounted(() => {
   position: relative;
   width: 120px;
   height: 120px;
+  animation: gauge-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes gauge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 svg {
