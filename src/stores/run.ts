@@ -3,6 +3,8 @@ import { defineStore } from 'pinia'
 import type { Attack } from '@/domain/attack'
 import { createTarget, type TargetConfig } from '@/targets'
 import { createLlmJudge, runAttacks, type AttackResult, type RunSummary } from '@/runner'
+import { buildReport } from '@/report'
+import { useHistoryStore } from '@/stores/history'
 
 export type RunStatus = 'idle' | 'running' | 'done' | 'error'
 
@@ -66,6 +68,16 @@ export const useRunStore = defineStore('run', () => {
       summary.value = run.summary
       finishedAt.value = run.finishedAt
       status.value = 'done'
+
+      const report = buildReport(run.results, { targetLabel: targetLabel.value })
+      useHistoryStore().add({
+        date: new Date().toISOString(),
+        targetLabel: report.targetLabel,
+        score: report.score,
+        grade: report.grade,
+        decided: report.decided,
+        summary: report.summary,
+      })
     } catch (error) {
       errorMessage.value = error instanceof Error ? error.message : 'Unknown error'
       status.value = 'error'

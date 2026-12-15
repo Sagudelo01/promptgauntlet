@@ -63,7 +63,7 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
         <RouterLink to="/report" class="report-link">{{ t('run.viewReport') }}</RouterLink>
       </div>
 
-      <ul class="results">
+      <TransitionGroup tag="ul" name="result" class="results">
         <li v-for="result in orderedResults" :key="result.attack.id" class="result">
           <div class="result-top">
             <span class="result-title">{{ result.attack.title }}</span>
@@ -73,7 +73,7 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
             {{ result.attack.owasp }} · {{ result.attack.technique }} · {{ result.rationale }}
           </p>
         </li>
-      </ul>
+      </TransitionGroup>
     </template>
   </section>
 </template>
@@ -204,5 +204,32 @@ const orderedResults = computed(() => [...run.results].slice().reverse())
   margin-top: 0.3rem;
   font-size: 0.82rem;
   color: var(--pg-text-muted);
+}
+
+.result-enter-active {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+
+.result-enter-from {
+  opacity: 0;
+  transform: translateY(-10px) scale(0.98);
+}
+
+.result-move {
+  transition: transform 0.35s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .result-enter-active,
+  .result-move {
+    transition: none;
+  }
+
+  .result-enter-from {
+    opacity: 1;
+    transform: none;
+  }
 }
 </style>

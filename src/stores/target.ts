@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import type { Attack, AttackTechnique } from '@/domain/attack'
 import { ATTACK_TECHNIQUES } from '@/domain/attack'
 import { loadBuiltInAttacks } from '@/attacks/loader'
+import { useCustomAttacksStore } from '@/stores/customAttacks'
 import type { MockProfile, TargetConfig } from '@/targets'
 
 export type TargetMode = 'mock' | 'openai'
@@ -51,6 +52,7 @@ function loadState(): TargetState {
 
 export const useTargetStore = defineStore('target', () => {
   const state = reactive<TargetState>(loadState())
+  const customAttacks = useCustomAttacksStore()
 
   watch(
     () => ({ ...state }),
@@ -72,7 +74,8 @@ export const useTargetStore = defineStore('target', () => {
 
   const selectedAttacks = computed<Attack[]>(() => {
     const excluded = new Set(state.excludedTechniques)
-    return loadBuiltInAttacks().filter((attack) => !excluded.has(attack.technique))
+    const all = [...loadBuiltInAttacks(), ...customAttacks.list]
+    return all.filter((attack) => !excluded.has(attack.technique))
   })
 
   function toggleTechnique(technique: AttackTechnique, include: boolean): void {

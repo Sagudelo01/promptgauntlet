@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 import { useAppStore } from '@/stores/app'
 import BrandLogo from '@/components/BrandLogo.vue'
 import LanguageSwitcher from '@/components/LanguageSwitcher.vue'
+import ThemeToggle from '@/components/ThemeToggle.vue'
 
 const app = useAppStore()
 const { t } = useI18n()
@@ -22,13 +23,20 @@ const { t } = useI18n()
         <RouterLink to="/">{{ t('nav.home') }}</RouterLink>
         <RouterLink to="/configure">{{ t('nav.configure') }}</RouterLink>
         <RouterLink to="/run">{{ t('nav.run') }}</RouterLink>
+        <RouterLink to="/custom">{{ t('nav.custom') }}</RouterLink>
+        <RouterLink to="/history">{{ t('nav.history') }}</RouterLink>
         <RouterLink to="/about">{{ t('nav.about') }}</RouterLink>
         <LanguageSwitcher />
+        <ThemeToggle />
       </nav>
     </header>
 
     <main class="site-main">
-      <RouterView />
+      <RouterView v-slot="{ Component }">
+        <Transition name="view" mode="out-in">
+          <component :is="Component" />
+        </Transition>
+      </RouterView>
     </main>
 
     <footer class="site-footer">

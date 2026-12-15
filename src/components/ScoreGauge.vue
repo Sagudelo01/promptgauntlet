@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import type { Grade } from '@/report'
 
 const props = defineProps<{ score: number; grade: Grade; available: boolean }>()
@@ -7,8 +7,10 @@ const props = defineProps<{ score: number; grade: Grade; available: boolean }>()
 const RADIUS = 52
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS
 
+const animatedScore = ref(0)
+
 const dashOffset = computed(() => {
-  const fraction = props.available ? props.score / 100 : 0
+  const fraction = props.available ? animatedScore.value / 100 : 0
   return CIRCUMFERENCE * (1 - fraction)
 })
 
@@ -19,7 +21,31 @@ const toneClass = computed(() => {
   return 'tone-danger'
 })
 
-const display = computed(() => (props.available ? String(props.score) : 'N/A'))
+const display = computed(() => (props.available ? String(Math.round(animatedScore.value)) : 'N/A'))
+
+function prefersReducedMotion(): boolean {
+  return (
+    typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
+}
+
+onMounted(() => {
+  if (!props.available) return
+  if (prefersReducedMotion()) {
+    animatedScore.value = props.score
+    return
+  }
+  const target = props.score
+  const duration = 800
+  const start = performance.now()
+  const step = (now: number): void => {
+    const progress = Math.min(1, (now - start) / duration)
+    animatedScore.value = target * (1 - Math.pow(1 - progress, 3))
+    if (progress < 1) requestAnimationFrame(step)
+    else animatedScore.value = target
+  }
+  requestAnimationFrame(step)
+})
 </script>
 
 <template>

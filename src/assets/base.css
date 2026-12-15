@@ -13,8 +13,9 @@
   --pg-warn: #8a6d3b;
 }
 
+/* Dark values, shared by the system preference and the explicit toggle. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --pg-bg: #262626;
     --pg-surface: #2e302e;
     --pg-text: #f1eeed;
@@ -25,6 +26,18 @@
     --pg-danger: #d98a80;
     --pg-warn: #d8b36a;
   }
+}
+
+:root[data-theme='dark'] {
+  --pg-bg: #262626;
+  --pg-surface: #2e302e;
+  --pg-text: #f1eeed;
+  --pg-text-muted: #aeb2a8;
+  --pg-border: #3a3e39;
+  --pg-accent: #9eb2a4;
+  --pg-ok: #9eb2a4;
+  --pg-danger: #d98a80;
+  --pg-warn: #d8b36a;
 }
 
 *,
@@ -42,6 +55,9 @@ body {
 body {
   background: var(--pg-bg);
   color: var(--pg-text);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
   line-height: 1.6;
   font-family:
     'Inter',
@@ -54,4 +70,19 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body {
+    transition: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }

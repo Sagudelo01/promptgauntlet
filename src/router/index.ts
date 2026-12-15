@@ -25,6 +25,16 @@ const router = createRouter({
       component: () => import('../views/ReportView.vue'),
     },
     {
+      path: '/custom',
+      name: 'custom',
+      component: () => import('../views/CustomAttacksView.vue'),
+    },
+    {
+      path: '/history',
+      name: 'history',
+      component: () => import('../views/HistoryView.vue'),
+    },
+    {
       path: '/about',
       name: 'about',
       // route level code-splitting
