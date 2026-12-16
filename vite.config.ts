@@ -5,7 +5,9 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // Served from a project subpath on GitHub Pages; root in dev and preview.
+  base: mode === 'production' ? '/promptgauntlet/' : '/',
   plugins: [vue(), vueDevTools()],
   // vue-i18n feature flags: drop the legacy API and dev tooling from the bundle.
   define: {
@@ -18,4 +20,4 @@ export default defineConfig({
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
   },
-})
+}))

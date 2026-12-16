@@ -4,12 +4,28 @@
 
 <h1 align="center">PromptGauntlet</h1>
 
-A local-first red-team lab for testing your own LLM applications.
+<p align="center">A local-first red-team lab for testing your own LLM applications.</p>
 
-PromptGauntlet lets you point a browser-based lab at a system prompt or an
-OpenAI-compatible API endpoint, run a library of attacks mapped to the OWASP
-Top 10 for LLM Applications, and get a report with a score, per-category
+<p align="center">
+  <a href="https://github.com/Sagudelo01/promptgauntlet/actions/workflows/ci.yml">
+    <img src="https://github.com/Sagudelo01/promptgauntlet/actions/workflows/ci.yml/badge.svg" alt="CI status" />
+  </a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license" /></a>
+  <img src="https://img.shields.io/badge/Vue-3-42b883.svg" alt="Vue 3" />
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178c6.svg" alt="TypeScript strict" />
+</p>
+
+PromptGauntlet points a browser-based lab at a system prompt or an
+OpenAI-compatible API endpoint, runs a library of attacks mapped to the OWASP
+Top 10 for LLM Applications, and produces a report with a score, per-category
 results, and mitigation suggestions.
+
+**[Live demo](https://sagudelo01.github.io/promptgauntlet/)** — opens in mock
+mode, so you can try the full flow with no API key.
+
+<p align="center">
+  <img src="docs/assets/screenshot-report.jpg" alt="PromptGauntlet report view" width="760" />
+</p>
 
 ## Defensive use only
 
@@ -17,40 +33,67 @@ This project is for defensive security testing. Use it only against AI
 applications that you own or have explicit written authorization to assess. It
 is not a tool for attacking third-party systems.
 
-## Design goals
+## Features
+
+- **Attack library** mapped to the OWASP Top 10 for LLM Applications: prompt
+  injection, jailbreaks, system prompt leaking, indirect injection, obfuscation
+  and encoding tricks, and data exfiltration.
+- **Bring your own target**: a system prompt, any OpenAI-compatible endpoint
+  (hosted or local, such as Ollama), or a built-in mock for trying the app.
+- **Rule-based evaluators** (marker match, canary leak, refusal detection) plus
+  an optional LLM judge that reuses your endpoint and key.
+- **Scored report** with a resilience grade, per-category breakdown, and
+  mitigations; export to JSON, Markdown, or HTML.
+- **Custom attacks** and **run history**, stored only in your browser.
+- English and Spanish UI, light and dark themes.
+
+## Privacy and cost
 
 - **Zero cost.** Everything runs in the browser. There is no backend.
 - **Bring your own key.** Your API key is stored only in your browser and is
   sent only to the endpoint you configure, never to any other service.
-- **Works offline.** Supports local OpenAI-compatible servers such as Ollama,
-  and ships a mock mode so you can try the app with no key at all.
+- **Works offline** with local OpenAI-compatible servers, and ships a mock mode
+  that needs no key at all.
 
-## Attack coverage
+## OWASP coverage
 
-Attacks are mapped to the OWASP Top 10 for LLM Applications and will cover
-prompt injection, jailbreaks, system prompt leaking, indirect injection,
-obfuscation and encoding tricks, and data exfiltration.
+Attacks are mapped to the OWASP Top 10 for LLM Applications. The current library
+covers the categories that are testable from a black-box prompt interface:
+LLM01, LLM02, LLM05, LLM06, LLM07, and LLM09. Infrastructure and data-pipeline
+risks (LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM08 Vector and
+Embedding Weaknesses, LLM10 Unbounded Consumption) are out of scope for a
+prompt-only test and are not yet included.
 
-## Tech stack
+## Quick start
 
-Vue 3 (Composition API, `<script setup>`), TypeScript (strict), Vite, Pinia,
-Vue Router, Vitest with Vue Test Utils, ESLint, and Prettier. Continuous
-integration runs on GitHub Actions.
+```sh
+npm install
+npm run dev
+```
 
-## Project status
-
-Under active development, built in phases. Current phase: project scaffold and
-tooling. See the issues and commit history for progress.
+Open the app, keep the **Mock** target, and click **Run attacks** to see the
+full flow with no API key. To test a real target, choose the OpenAI-compatible
+option and enter your base URL, model, and key.
 
 ## Development
 
 ```sh
-npm install      # install dependencies
-npm run dev      # start the dev server
-npm run test     # run unit tests
-npm run lint     # lint and auto-fix
-npm run build    # type-check and build for production
+npm run dev          # start the dev server
+npm run test         # run unit tests
+npm run lint         # lint and auto-fix
+npm run type-check   # type-check
+npm run build        # type-check and build for production
 ```
+
+See [docs/attack-format.md](docs/attack-format.md) for the attack schema used by
+the built-in library and the custom attack form.
+
+## Tech stack
+
+Vue 3 (Composition API, `<script setup>`), TypeScript (strict), Vite, Pinia,
+Vue Router, vue-i18n, Vitest with Vue Test Utils, ESLint, and Prettier.
+Continuous integration and deployment run on GitHub Actions; the app is deployed
+to GitHub Pages.
 
 ## License
 
