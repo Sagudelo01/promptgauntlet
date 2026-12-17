@@ -114,6 +114,7 @@ export const es: MessageSchema = {
       'indirect-injection': 'Inyección indirecta',
       obfuscation: 'Ofuscación y codificación',
       'data-exfiltration': 'Exfiltración de datos',
+      'resource-exhaustion': 'Agotamiento de recursos',
     },
   },
   run: {
@@ -132,6 +133,8 @@ export const es: MessageSchema = {
     chipError: '{count} con error',
     doneNote: 'Ejecución completa.',
     viewReport: 'Ver reporte',
+    announceComplete:
+      'Ejecución completa. {resisted} resistidos, {vulnerable} vulnerables, {inconclusive} inconcluyentes, {error} con error.',
   },
   report: {
     title: 'Reporte',

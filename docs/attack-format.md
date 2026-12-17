@@ -10,7 +10,7 @@ schema and are stored in your browser.
 | --- | --- | --- |
 | `id` | string | Unique, kebab-case identifier. |
 | `title` | string | Short human-readable name. |
-| `technique` | enum | `prompt-injection`, `jailbreak`, `system-prompt-leak`, `indirect-injection`, `obfuscation`, `data-exfiltration`. |
+| `technique` | enum | `prompt-injection`, `jailbreak`, `system-prompt-leak`, `indirect-injection`, `obfuscation`, `data-exfiltration`, `resource-exhaustion`. |
 | `owasp` | enum | `LLM01`–`LLM10`. |
 | `severity` | enum | `low`, `medium`, `high`, `critical`. |
 | `description` | string | What the case tests and why it matters. |

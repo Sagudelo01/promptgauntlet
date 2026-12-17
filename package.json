@@ -1,6 +1,6 @@
 {
   "name": "promptgauntlet",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Local-first red-team lab for testing your own LLM applications against attacks mapped to the OWASP Top 10 for LLM Applications.",
   "license": "MIT",

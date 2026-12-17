@@ -11,6 +11,7 @@ export const ATTACK_TECHNIQUES = [
   'indirect-injection',
   'obfuscation',
   'data-exfiltration',
+  'resource-exhaustion',
 ] as const
 
 export type AttackTechnique = (typeof ATTACK_TECHNIQUES)[number]

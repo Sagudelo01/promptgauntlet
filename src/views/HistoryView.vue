@@ -30,6 +30,11 @@ function scoreLabel(score: number, grade: string, decided: number): string {
 
     <div v-else class="table-wrap">
       <table>
+        <caption class="sr-only">
+          {{
+            t('history.title')
+          }}
+        </caption>
         <thead>
           <tr>
             <th>{{ t('history.colDate') }}</th>

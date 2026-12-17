@@ -9,10 +9,27 @@ const run = useRunStore()
 const { t } = useI18n()
 const percent = computed(() => Math.round(run.progress * 100))
 const orderedResults = computed(() => [...run.results].slice().reverse())
+
+const announcement = computed(() => {
+  if (run.status === 'error') return t('run.failed', { message: run.errorMessage })
+  if (run.status === 'done' && run.summary) {
+    return t('run.announceComplete', {
+      resisted: run.summary.resisted,
+      vulnerable: run.summary.vulnerable,
+      inconclusive: run.summary.inconclusive,
+      error: run.summary.error,
+    })
+  }
+  if (run.status === 'running') {
+    return t('run.progress', { completed: run.completed, total: run.total })
+  }
+  return ''
+})
 </script>
 
 <template>
   <section class="run stagger">
+    <p class="sr-only" role="status" aria-live="polite">{{ announcement }}</p>
     <header class="run-head">
       <h1>{{ t('run.title') }}</h1>
       <RouterLink to="/configure" class="link">{{ t('run.configureLink') }}</RouterLink>

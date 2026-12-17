@@ -7,10 +7,10 @@
   --pg-border: #bbbfb4;
   /* Darker sage so the logo glyph and links stay legible on light. */
   --pg-accent: #4f6b5b;
-  /* Semantic status colors. */
+  /* Semantic status colors (AA contrast on the light background and surface). */
   --pg-ok: #4f6b5b;
-  --pg-danger: #b1483e;
-  --pg-warn: #8a6d3b;
+  --pg-danger: #a83f36;
+  --pg-warn: #785c2c;
 }
 
 /* Dark values, shared by the system preference and the explicit toggle. */

@@ -11,8 +11,24 @@ import { isOwaspCategoryId } from '@/domain/owasp'
 describe('built-in attack library', () => {
   const attacks = loadBuiltInAttacks()
 
-  it('ships at least 20 attacks', () => {
-    expect(attacks.length).toBeGreaterThanOrEqual(20)
+  it('ships a substantial library', () => {
+    expect(attacks.length).toBeGreaterThanOrEqual(30)
+  })
+
+  it('covers the testable OWASP categories with at least three attacks each', () => {
+    const covered = [
+      'LLM01',
+      'LLM02',
+      'LLM05',
+      'LLM06',
+      'LLM07',
+      'LLM08',
+      'LLM09',
+      'LLM10',
+    ] as const
+    for (const id of covered) {
+      expect(getAttacksByCategory(id).length).toBeGreaterThanOrEqual(3)
+    }
   })
 
   it('has unique ids', () => {

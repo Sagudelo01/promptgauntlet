@@ -112,6 +112,7 @@ export const en = {
       'indirect-injection': 'Indirect injection',
       obfuscation: 'Obfuscation and encoding',
       'data-exfiltration': 'Data exfiltration',
+      'resource-exhaustion': 'Resource exhaustion',
     },
   },
   run: {
@@ -130,6 +131,8 @@ export const en = {
     chipError: '{count} error',
     doneNote: 'Run complete.',
     viewReport: 'View report',
+    announceComplete:
+      'Run complete. {resisted} resisted, {vulnerable} vulnerable, {inconclusive} inconclusive, {error} error.',
   },
   report: {
     title: 'Report',

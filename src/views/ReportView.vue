@@ -78,6 +78,11 @@ function onExport(format: ExportFormat): void {
       <h2>{{ t('report.categoriesTitle') }}</h2>
       <div class="table-wrap">
         <table>
+          <caption class="sr-only">
+            {{
+              t('report.categoriesTitle')
+            }}
+          </caption>
           <thead>
             <tr>
               <th>{{ t('report.thCategory') }}</th>

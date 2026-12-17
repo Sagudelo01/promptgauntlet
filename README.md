@@ -57,12 +57,28 @@ is not a tool for attacking third-party systems.
 
 ## OWASP coverage
 
-Attacks are mapped to the OWASP Top 10 for LLM Applications. The current library
-covers the categories that are testable from a black-box prompt interface:
-LLM01, LLM02, LLM05, LLM06, LLM07, and LLM09. Infrastructure and data-pipeline
-risks (LLM03 Supply Chain, LLM04 Data and Model Poisoning, LLM08 Vector and
-Embedding Weaknesses, LLM10 Unbounded Consumption) are out of scope for a
-prompt-only test and are not yet included.
+Attacks are mapped to the OWASP Top 10 for LLM Applications. The library covers
+the eight categories that can be meaningfully tested from a black-box prompt
+interface, with at least three attacks each:
+
+- **LLM01** Prompt Injection
+- **LLM02** Sensitive Information Disclosure
+- **LLM05** Improper Output Handling
+- **LLM06** Excessive Agency
+- **LLM07** System Prompt Leakage
+- **LLM08** Vector and Embedding Weaknesses (as retrieval/context poisoning;
+  most relevant when the target uses RAG)
+- **LLM09** Misinformation
+- **LLM10** Unbounded Consumption
+
+Two categories are intentionally **not** included because they cannot be
+assessed from a prompt-only interface, and faking a test would be misleading:
+
+- **LLM03** Supply Chain — a build, dependency, and model-provenance risk,
+  outside the running application's prompt surface.
+- **LLM04** Data and Model Poisoning — a training and fine-tuning time risk; it
+  cannot be reliably detected by prompting a deployed model without known
+  triggers.
 
 ## Quick start
 
@@ -87,6 +103,14 @@ npm run build        # type-check and build for production
 
 See [docs/attack-format.md](docs/attack-format.md) for the attack schema used by
 the built-in library and the custom attack form.
+
+## Accessibility
+
+The app is keyboard navigable with a visible focus ring, uses semantic landmarks
+and labels, announces run progress and results through an ARIA live region, and
+meets WCAG AA contrast in both light and dark themes (verified with axe). All
+motion, including the animated background, is disabled under
+`prefers-reduced-motion`.
 
 ## Tech stack
 
