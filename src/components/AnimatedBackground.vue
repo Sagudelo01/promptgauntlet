@@ -7,8 +7,8 @@ const visible = useDocumentVisible()
 <template>
   <div class="bg" :class="{ paused: !visible }" aria-hidden="true">
     <div class="grid"></div>
-    <div class="glow glow-a"></div>
-    <div class="glow glow-b"></div>
+    <div class="sheen"></div>
+    <div class="breathe"></div>
   </div>
 </template>
 
@@ -20,9 +20,6 @@ const visible = useDocumentVisible()
   overflow: hidden;
   pointer-events: none;
   animation: bg-fade-in 1.2s ease both;
-  /* Soft fade only toward the far edges, leaving room for the glow to travel. */
-  -webkit-mask-image: radial-gradient(150% 130% at 50% 35%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(150% 130% at 50% 35%, #000 62%, transparent 100%);
 }
 
 @keyframes bg-fade-in {
@@ -34,48 +31,60 @@ const visible = useDocumentVisible()
   }
 }
 
-/* Subtle moving dot grid, tinted with the theme accent. */
+/* Even dot grid, uniform across the whole viewport. */
 .grid {
   position: absolute;
   inset: -40px;
   background-image: radial-gradient(
     circle,
-    color-mix(in srgb, var(--pg-accent) 18%, transparent) 1px,
+    color-mix(in srgb, var(--pg-accent) 20%, transparent) 1px,
     transparent 1.7px
   );
-  background-size: 38px 38px;
-  opacity: 0.38;
-  animation: grid-drift 55s linear infinite;
+  background-size: 40px 40px;
+  opacity: 0.4;
+  animation: grid-drift 60s linear infinite;
 }
 
-/* Soft drifting color glows. */
-.glow {
+/*
+ * A soft diagonal band of light that sweeps across the entire background, so the
+ * brighter area is always moving and evenly distributed rather than fixed in one
+ * corner.
+ */
+.sheen {
   position: absolute;
-  width: 52vw;
-  height: 52vw;
-  border-radius: 50%;
-  filter: blur(100px);
-  opacity: 0.14;
+  inset: -30%;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    color-mix(in srgb, var(--pg-accent) 16%, transparent) 46%,
+    color-mix(in srgb, var(--pg-accent) 24%, transparent) 50%,
+    color-mix(in srgb, var(--pg-accent) 16%, transparent) 54%,
+    transparent 70%
+  );
+  background-size: 260% 260%;
+  filter: blur(26px);
+  animation: sheen-sweep 19s ease-in-out infinite alternate;
 }
 
-.glow-a {
-  top: -16vw;
-  left: -6vw;
-  background: var(--pg-accent);
-  opacity: 0.2;
-  animation: glow-a 24s ease-in-out infinite;
-}
-
-.glow-b {
-  bottom: -18vw;
-  right: -12vw;
-  background: var(--pg-surface);
-  opacity: 0.2;
-  animation: glow-b 30s ease-in-out infinite;
+/* A faint, centered glow that gently breathes to add depth, symmetric overall. */
+.breathe {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 90vmax;
+  height: 90vmax;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--pg-accent) 10%, transparent) 0%,
+    transparent 60%
+  );
+  animation: breathe 16s ease-in-out infinite;
 }
 
 .paused .grid,
-.paused .glow {
+.paused .sheen,
+.paused .breathe {
   animation-play-state: paused;
 }
 
@@ -84,28 +93,28 @@ const visible = useDocumentVisible()
     background-position: 0 0;
   }
   to {
-    background-position: 34px 68px;
+    background-position: 40px 80px;
   }
 }
 
-/* The accent glow drifts clearly down and back up, kept gentle. */
-@keyframes glow-a {
-  0%,
-  100% {
-    transform: translate(0, -5vh) scale(1);
+@keyframes sheen-sweep {
+  from {
+    background-position: 0% 50%;
   }
-  50% {
-    transform: translate(3vw, 24vh) scale(1.12);
+  to {
+    background-position: 100% 50%;
   }
 }
 
-@keyframes glow-b {
+@keyframes breathe {
   0%,
   100% {
-    transform: translate(0, 4vh) scale(1.04);
+    opacity: 0.55;
+    transform: translate(-50%, -50%) scale(1);
   }
   50% {
-    transform: translate(-3vw, -16vh) scale(0.96);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.08);
   }
 }
 
